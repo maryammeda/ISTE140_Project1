@@ -1,0 +1,189 @@
+:root {
+    /* To easily access the color pallet, creating varaibles for each color */
+    --color-1: #0f1016;
+    --text-color: #f0f0f0;
+    --accent-color: rgb(35, 53, 24);
+
+}
+
+/* clear starting point */
+* {
+    margin: 0;
+    padding: 0;
+}
+
+
+html {
+    font-family: 'Times New Roman', Times, serif;
+    height: 100%;
+}
+
+/* - - - - - - - - - - - - - - BACKGROUND - - - - - - - - - - - - - - */
+
+body {
+    min-height: 100vh;
+    /* Do this everytime we start a new project so 
+    that it occupies the whole screen! */
+    background-image: url(../images/General_Art.png );
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-attachment: fixed;
+    /* ^ This command made it so the image in the back
+    stays in its spot ^ */
+    /* The background covers the whole page, it 
+    doesnt repeat, and its centered */
+}
+
+
+/* - - - - - - - - - - - - - - NAVIGATION SYSTEM HORIZONTALLL - - - - - - - - - - - - - - */
+
+.navi {
+    background-color: var(--color-1);
+    box-shadow: 10px 10px 10px rgba(0, 0, 0, 0.25);
+    /* ^ offset-x, offset-y, amount of blur, color ^ */
+
+    position: fixed;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    /* ^ This allows us to have the header on the left
+    and the links on the right
+    start item goes on the left and last item goes on 
+    the right ^ */
+
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 10;
+}
+
+.links {
+    font-size: 0.8rem;
+    list-style: none;
+
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    align-items: center;
+
+}
+
+
+.links a {
+    color:  var(--text-color);
+    padding: 0 30px;
+    /* padding: top and bottom, left and right */
+
+    text-decoration: none;
+
+    display: flex;
+    align-items: center;
+    float: right;
+
+    height: 50px; 
+}
+
+.links a:hover{
+    background-color: var(--accent-color);
+}
+
+#name {
+    color:  var(--text-color);
+    font-weight: bold;
+    font-style: italic;
+    font-size: 1.5rem;
+    padding: 10px 30px;
+    white-space: nowrap;
+
+    display: flex;
+    align-items: center;
+
+    width: auto; 
+}
+
+
+
+/* - - - - - - - - - - - - - - RESPONSIVE SIDEBAR WITH ANIMATION - - - - - - - - - - - - - - */
+/* fix variable name */
+nav svg {
+  fill: var(--text-color);
+}
+
+/* hide checkbox always (labels control it) */
+#active-nav { 
+    display: none; 
+}
+
+.open-sidebar, .close-sidebar {
+    display: none;
+}
+
+/* mobile layout */
+@media (max-width: 740px) {
+  .navi {
+    align-items: center;
+  }
+
+  .navi .links {
+    background-color: var(--color-1);
+    box-shadow: 10px 10px 10px rgba(0,0,0,0.25);
+    position: fixed;
+    z-index: 20;
+    top: 0;
+    right: -100%;
+    width: 12rem;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding-top: 12px;
+    transition: right 0.7s ease-out;
+  }
+
+  /* this was `.nav a` before; use .links a or #nav a */
+  .links a {
+    width: 100%;
+    padding: 16px 24px;
+    height: auto;
+    box-sizing: border-box;
+    display: block;
+  }
+
+  /* show the icon labels on mobile */
+  .open-sidebar, .close-sidebar {
+    display: flex;
+    align-items: center;
+    padding: 14px;
+    cursor: pointer;
+  }
+
+  .open-sidebar {
+    /* place hamburger on the left */
+    margin-left: 8px;
+    display: flex;
+  }
+
+  .close-sidebar {
+    align-self: flex-end;
+    
+  }
+
+  /* the actual toggle — works now because #active-nav is before .links */
+  #active-nav:checked ~ .links {
+    right: 0;
+    display: flex;
+  }
+
+  /* optional overlay to dim page & close on click */
+  #overlay {
+    display: none;
+  }
+
+  #active-nav:checked ~ #overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.35);
+    z-index: 15;
+  }
+}
